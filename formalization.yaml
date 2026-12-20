@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean 4 proof of Erdos Problem #539 lower bound h(n) >= ceil(2 sqrt(n)) - 1"
+  description: "Lean 4.36.0 + Mathlib formalization proving 4 * |A| <= (|Q(A)| + 1)^2 and h(n) >= ceil(2 * sqrt(n)) - 1 for every finite set A of positive integers, where Q(A) = {a / gcd(a, b) : a, b in A} is the cofactor set of Erdos Problem #539."
+  authors:
+    - "Nakul Tiruviluamala"
+  license: "MIT"
+  responsible_maintainers:
+    - "Nakul Tiruviluamala"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B75"
+    - "11A05"
+
+sources:
+  - title: "A Fifty-Three-Year Record on Erdos Problem #539 (h(n) >= ceil(2 sqrt n) - 1) and Eliminating the Mertens Euler Product in Erdos Problem #425 (C < 9.48)"
+    authors:
+      - "Nakul Tiruviluamala"
+    id: "https://github.com/theslyprofessor/erdos539-425-lean4/tree/c9310ae4ec60f24b9bd676dd4a2ba5eaa06ea1bd"
+    type: "other"
+    location: "https://github.com/theslyprofessor/erdos539-425-lean4/tree/c9310ae4ec60f24b9bd676dd4a2ba5eaa06ea1bd"
+    relationship: "formalizes"
+    author_endorsement: "authored"
+    note: "Source manuscript and full formalization repository for the Erdos Problem #539 cofactor-set lower bound."
+  - title: "Erdos Problem #539 (Cofactor sets Q(A) = {a / gcd(a, b) : a, b in A})"
+    authors:
+      - "Paul Erdos"
+      - "Endre Szemeredi"
+    id: "https://www.erdosproblems.com/539"
+    type: "other"
+    location: "https://www.erdosproblems.com/539"
+    relationship: "references"
+    note: "Problem statement for h(n) = min_{|A|=n} |Q(A)|; improves the 1973 Erdos-Szemeredi / 1999 Granville-Roesler lower bound (1 + sqrt(8n - 7)) / 2 to ceil(2 sqrt(n)) - 1."
+
+status:
+  scope: "Proves Erdos539.erdos539_full_book_theorem and Erdos539.erdos539_ceil_two_sqrt in Solution.lean without importing Challenge.lean, using only [propext, Classical.choice, Quot.sound] and zero sorry."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos539.erdos539_full_book_theorem"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos539.erdos539_ceil_two_sqrt"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+review:
+  status: "unreviewed"
+  notes: "Not independently peer-reviewed."
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: "AI agents assisted with Lean 4 tactic proof engineering, module-system conversion, and Palomar repository packaging. The author directed the mathematical proof strategy, reviewed the cofactorSet definition and theorem statements against Erdos Problem #539, and verified the final Lean 4 kernel build and axiom audit."
